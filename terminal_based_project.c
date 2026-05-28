@@ -186,4 +186,53 @@ void updateCustomer() {
     }
 }
 
+// 4. SEARCH CUSTOMER
+void searchCustomer() {
+    int searchID;
+    printf("\n--- Search Customer ---\n");
+    printf("Enter Customer ID: ");
+    scanf("%d", &searchID);
+
+    for (int i = 0; i < customerCount; i++) {
+        if (customers[i].customerID == searchID) {
+            printf("\nCustomer Found:\n");
+            printf("ID: %d\n", customers[i].customerID);
+            printf("Name: %s\n", customers[i].name);
+            printf("Phone: %s\n", customers[i].phone);
+            return;
+        }
+    }
+    printf("Customer with ID %d not found.\n", searchID);
+}
+
+// 5. DISPLAY CUSTOMERS
+void displayCustomers() {
+    if (customerCount == 0) {
+        printf("\nNo customers registered in the system yet.\n");
+        return;
+    }
+
+    printf("\n==================================================\n");
+    printf("%-10s %-25s %-15s\n", "ID", "Name", "Phone");
+    printf("==================================================\n");
+
+    for (int i = 0; i < customerCount; i++) {
+        printf("%-10d %-25s %-15s\n", 
+               customers[i].customerID, 
+               customers[i].name, 
+               customers[i].phone);
+    }
+    printf("==================================================\n");
+}
+
+
+int main(){
+    int i;
+    for(i=0;i<5;i++){
+        registerCustomer();
+    }
+
+displayCustomers();
+}
+
 
