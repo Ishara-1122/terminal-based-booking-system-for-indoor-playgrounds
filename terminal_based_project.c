@@ -134,14 +134,56 @@ int customerLogin() {
             // Check if the password matches
             if (strcmp(customers[i].password, enteredPassword) == 0) {
                 printf("Login Successful! Welcome, %s.\n", customers[i].name);
-                return enteredID; // Return the ID to track who is logged in
+                return enteredID;
             } else {
                 printf("Incorrect password!\n");
-                return -1; // Login failed
+                return -1;
             }
         }
     }
 
     printf("Customer ID not found!\n");
-    return -1; // Login failed
+    return -1;
 }
+
+// 3. UPDATE CUSTOMER
+void updateCustomer() {
+    int searchID;
+    char passwordEntered[20];
+    printf("\n--- Update Customer Information ---\n");
+    printf("Enter Customer ID to update: ");
+    scanf("%d", &searchID);
+
+    for (int i = 0; i < customerCount; i++) {
+        if (customers[i].customerID == searchID) {
+            printf("Current Details - Name: %s, Phone: %s\n", customers[i].name, customers[i].phone);
+            
+            printf("Enter the password to update: ");
+            scanf("%s", passwordEntered);
+
+            if (strcmp(customers[i].password,passwordEntered) == 0) {
+                
+                printf("Enter New Name: ");
+                scanf(" %[^\n]", customers[i].name);
+
+                printf("Enter New Phone Number: ");
+                scanf("%s", customers[i].phone);
+
+                printf("Enter New Password: ");
+                scanf("%s", customers[i].password);
+
+                printf("Customer information updated successfully!\n");
+                return ;
+
+            } else {
+                printf("Incorrect password!\n");
+            }
+
+        }else{
+            printf("Customer ID not found!\n");
+
+        }
+    }
+}
+
+
