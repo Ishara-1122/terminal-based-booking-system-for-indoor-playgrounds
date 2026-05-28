@@ -89,3 +89,59 @@ void monthlyReport();
 void bookingStatistics();
 void adminLogin();
 void systemSummary();
+
+
+// 1. REGISTER CUSTOMER
+void registerCustomer() {
+
+    if (customerCount >= 100) {
+        printf("\nError: Maximum customer limit reached!\n");
+        return;
+    }
+
+    printf("\n--- Customer Registration ---\n");
+    
+    customers[customerCount].customerID = customerCount + 1;
+    printf("Assigned Customer ID: %d\n", customers[customerCount].customerID);
+
+    printf("Enter Name: ");
+    scanf(" %[^\n]", customers[customerCount].name);
+
+    printf("Enter Phone Number: ");
+    scanf("%s", customers[customerCount].phone);
+
+    printf("Enter Password: ");
+    scanf("%s", customers[customerCount].password);
+
+    customerCount++;
+    printf("Registration Successful!\n");
+}
+
+// 2. CUSTOMER LOGIN
+int customerLogin() {
+    int enteredID;
+    char enteredPassword[20];
+
+    printf("\n--- Customer Login ---\n");
+    printf("Enter Customer ID: ");
+    scanf("%d", &enteredID);
+    printf("Enter Password: ");
+    scanf("%s", enteredPassword);
+
+    // Loop through the array to find a match
+    for (int i = 0; i < customerCount; i++) {
+        if (customers[i].customerID == enteredID) {
+            // Check if the password matches
+            if (strcmp(customers[i].password, enteredPassword) == 0) {
+                printf("Login Successful! Welcome, %s.\n", customers[i].name);
+                return enteredID; // Return the ID to track who is logged in
+            } else {
+                printf("Incorrect password!\n");
+                return -1; // Login failed
+            }
+        }
+    }
+
+    printf("Customer ID not found!\n");
+    return -1; // Login failed
+}
